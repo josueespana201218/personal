@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle de {{ persona.nombre }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h2 class="mb-0">👤 {{ persona.nombre }} {{ persona.apellido }}</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-primary">Edad</h5>
+                                <p class="display-6">
+                                    <span class="badge bg-success fs-4">{{ persona.calcular_edad }} años</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-primary">Fecha de Nacimiento</h5>
+                                <p>{{ persona.fecha_nacimiento|date:"d/m/Y" }}</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-primary">Información de Contacto</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Email:</strong> <a href="mailto:{{ persona.email }}">{{ persona.email }}</a></li>
+                                    <li><strong>Teléfono:</strong> {{ persona.telefono }}</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-primary">Datos Demográficos</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Género:</strong> {{ persona.get_genero_display }}</li>
+                                    <li><strong>Nacionalidad:</strong> {{ persona.nacionalidad }}</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-primary">Dirección</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Calle:</strong> {{ persona.direccion }}</li>
+                                    <li><strong>Ciudad:</strong> {{ persona.ciudad }}</li>
+                                    <li><strong>País:</strong> {{ persona.pais }}</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-primary">Información Adicional</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Estado Civil:</strong> {{ persona.get_estado_civil_display }}</li>
+                                    <li><strong>Ocupación:</strong> {{ persona.ocupacion|default:"No especificada" }}</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="alert alert-secondary" role="alert">
+                            <small><strong>Ingresado el:</strong> {{ persona.created_at|date:"d/m/Y H:i" }}</small>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                            <a href="{% url 'persona_list' %}" class="btn btn-secondary">← Volver al Listado</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
